@@ -87,5 +87,4 @@ importFrom(shiny,
   removeUI,
   showModal
 )
-importFrom(tools,toTitleCase)
 importFrom(utils,packageVersion)

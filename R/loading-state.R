@@ -27,7 +27,6 @@
 #'
 #' @importFrom htmltools singleton tags
 #' @importFrom jsonlite toJSON
-#' @importFrom tools toTitleCase
 #'
 #' @example examples/loading-state.R
 add_loading_state <- function(selector,
