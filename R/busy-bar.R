@@ -13,7 +13,7 @@
 #'
 #' @example examples/add_busy_bar.R
 add_busy_bar <- function(timeout = 1000, color = "#112446", centered = FALSE, height = "8px") {
-  busy_bar(color = color, centered = FALSE, timeout = timeout, height = height)
+  busy_bar(color = color, centered = centered, timeout = timeout, height = height)
 }
 
 
@@ -29,7 +29,7 @@ add_busy_bar <- function(timeout = 1000, color = "#112446", centered = FALSE, he
 #'
 #' @example examples/use_busy_bar.R
 use_busy_bar <- function(color = "#112446", centered = FALSE, height = "8px") {
-  busy_bar(color = color, centered = FALSE, type = "manual", height = height)
+  busy_bar(color = color, centered = centered, type = "manual", height = height)
 }
 
 
