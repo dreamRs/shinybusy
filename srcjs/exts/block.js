@@ -12,27 +12,24 @@ Shiny.addCustomMessageHandler("shinybusy-unblock-output", function(data) {
   Block.remove(data.selector, data.timeout);
 });
 
+// Use event.currentTarget (the element with the data attributes) and not
+// event.target: shiny events from nested outputs bubble up to this handler.
 $(document).on("shiny:outputinvalidated shiny:bound", ".shinybusy-block-element", function(
   event
 ) {
-  var el = document.getElementById(event.target.id);
+  var el = event.currentTarget;
+  if (event.target !== el) return;
   var type = el.getAttribute("data-shinybusy-block-type");
   var text = el.getAttribute("data-shinybusy-block-text");
-  var config = el.getAttribute("data-shinybusy-block-config");
-  config = JSON.parse(config);
-  Block[type]("#" + event.target.id, text, config);
-  //if (!el.classList.contains("shinybusy-blocked")) {
-  //  el.classList.add("shinybusy-blocked");
-  //}
+  var config = JSON.parse(el.getAttribute("data-shinybusy-block-config") || "{}");
+  Block[type]([el], text, config);
 });
 $(document).on("shiny:value shiny:error", ".shinybusy-block-element", function(
   event
 ) {
-  var el = document.getElementById(event.target.id);
-  var timeout = el.getAttribute("data-shinybusy-block-timeout");
-  //if (el.classList.contains("shinybusy-blocked")) {
-  //  el.classList.remove("shinybusy-blocked");
-    Block.remove("#" + event.target.id, timeout);
-  //}
+  var el = event.currentTarget;
+  if (event.target !== el) return;
+  // Notiflix ignores a delay that is not a number (attribute values are strings)
+  var timeout = parseInt(el.getAttribute("data-shinybusy-block-timeout"), 10) || 0;
+  Block.remove([el], timeout);
 });
-

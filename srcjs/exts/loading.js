@@ -22,16 +22,18 @@ $(function() {
       "shiny:outputinvalidated shiny:bound",
       config.selector,
       function(event) {
-        Block[config.spinner]("#" + event.target.id, config.text);
-        if (!$("#" + event.target.id).hasClass("shinybusy-block")) {
-          $("#" + event.target.id).addClass("shinybusy-block");
-        }
+        var el = event.currentTarget;
+        if (event.target !== el) return;
+        Block[config.spinner]([el], config.text);
+        el.classList.add("shinybusy-block");
       }
     );
     $(document).on("shiny:value shiny:visualchange", config.selector, function(event) {
-      if ($("#" + event.target.id).hasClass("shinybusy-block")) {
-        $("#" + event.target.id).removeClass("shinybusy-block");
-        Block.remove("#" + event.target.id, config.timeout);
+      var el = event.currentTarget;
+      if (event.target !== el) return;
+      if (el.classList.contains("shinybusy-block")) {
+        el.classList.remove("shinybusy-block");
+        Block.remove([el], config.timeout);
       }
     });
   });

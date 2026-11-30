@@ -75,26 +75,15 @@ $(function() {
     if (busymode == "gif") {
       //$('.shinybusy-freezeframe').freezeframe();
       if (busypos != "full-page") {
-        var gifbusy = new Freezeframe(".shinybusy-freezeframe"); //
-        if (busypos !== "full-page") {
-          //gifbusy.capture().setup();
-        }
+        var gifbusy = new Freezeframe(".shinybusy-freezeframe");
         if (busytype == "auto") {
           $(document).on("shiny:busy", function(event) {
-            if (busypos == "full-page") {
-              $(".shinybusy").removeClass("shinybusy-ready");
-              $(".shinybusy").addClass("shinybusy-busy");
-            }
             timingbusy = setTimeout(function() {
               gifbusy.start();
             }, busytimeout);
           });
 
           $(document).on("shiny:idle", function(event) {
-            if (busypos == "full-page") {
-              $(".shinybusy").removeClass("shinybusy-busy");
-              $(".shinybusy").addClass("shinybusy-ready");
-            }
             clearTimeout(timingbusy);
             gifbusy.stop();
           });
@@ -107,17 +96,27 @@ $(function() {
           });
         }
       } else {
-        $(document).on("shiny:busy", function(event) {
-          timingbusy = setTimeout(function() {
-            $(".shinybusy").removeClass("shinybusy-ready");
-            $(".shinybusy").addClass("shinybusy-busy");
-          }, busytimeout);
-        });
-        $(document).on("shiny:idle", function(event) {
-          clearTimeout(timingbusy);
+        var showOverlay = function() {
+          $(".shinybusy").removeClass("shinybusy-ready");
+          $(".shinybusy").addClass("shinybusy-busy");
+        };
+        var hideOverlay = function() {
           $(".shinybusy").removeClass("shinybusy-busy");
           $(".shinybusy").addClass("shinybusy-ready");
-        });
+        };
+        if (busytype == "auto") {
+          $(document).on("shiny:busy", function(event) {
+            timingbusy = setTimeout(showOverlay, busytimeout);
+          });
+          $(document).on("shiny:idle", function(event) {
+            clearTimeout(timingbusy);
+            hideOverlay();
+          });
+        } else {
+          // manual mode: play_gif() / stop_gif() were ignored with position = "full-page"
+          Shiny.addCustomMessageHandler("shinybusy-play-gif", showOverlay);
+          Shiny.addCustomMessageHandler("shinybusy-stop-gif", hideOverlay);
+        }
       }
     }
 

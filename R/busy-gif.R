@@ -133,6 +133,7 @@ busy_gif <- function(src,
     gif_tag <- tagList(
       tags$div(
         class = "shinybusy shinybusy-overlay",
+        class = if (identical(type, "manual")) "shinybusy-ready",
         style = sprintf("background-color: %s;", overlay_color),
         style = if (!is.null(overlay_css)) overlay_css,
         gif_tag
