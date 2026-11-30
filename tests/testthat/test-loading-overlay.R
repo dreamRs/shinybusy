@@ -1,4 +1,3 @@
-context("loading-overlay")
 
 mock_session <- function() {
   session <- as.environment(list(

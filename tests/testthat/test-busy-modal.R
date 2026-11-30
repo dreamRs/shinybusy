@@ -1,4 +1,3 @@
-context("busy-modal")
 
 test_that("show_modal_* works", {
 

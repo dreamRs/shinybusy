@@ -1,10 +1,9 @@
-context("progress js")
 
 test_that("progress_line works", {
 
   prgr <- progress_line()
 
-  expect_is(prgr, "htmlwidget")
+  expect_s3_class(prgr, "htmlwidget")
 
   expect_error(progress_line(value = 2))
 
@@ -26,7 +25,7 @@ test_that("progress_circle works", {
 
   prgr <- progress_circle()
 
-  expect_is(prgr, "htmlwidget")
+  expect_s3_class(prgr, "htmlwidget")
 
   expect_error(progress_circle(value = 2))
 
@@ -49,7 +48,7 @@ test_that("progress_semicircle works", {
 
   prgr <- progress_semicircle()
 
-  expect_is(prgr, "htmlwidget")
+  expect_s3_class(prgr, "htmlwidget")
 
   expect_error(progress_semicircle(value = 2))
 
