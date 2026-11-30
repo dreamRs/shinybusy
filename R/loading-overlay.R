@@ -28,12 +28,7 @@ show_loading <- function(text = "Loading...",
                          session = shiny::getDefaultReactiveDomain()) {
   type <- match.arg(type)
   if (!is.null(text)) check_text(text)
-  config <- list(...)
-  if (length(config) > 0 && (is.null(names(config)) || any(names(config) == ""))) {
-    stop("all arguments in \"...\" must be named", call. = FALSE)
-  }
-  # an empty named list is serialized as {} instead of []
-  if (length(config) == 0) names(config) <- character(0)
+  config <- named_config(...)
   insertUI(
     selector = "html",
     ui = tagList(html_dependency_loading_overlay()),

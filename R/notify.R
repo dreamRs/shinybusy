@@ -197,7 +197,7 @@ config_notify <- function(background = NULL,
   config <- c(as.list(environment()), list(...))
   config$success <- config$failure <- dropNulls(config[1:7])
   config$info <- config$warning <- dropNulls(config[1:7])
-  config[1:6] <- NULL
+  config[1:7] <- NULL
   config <- dropNulls(config)
   class(config) <- c(class(config), "config_notify")
   return(config)

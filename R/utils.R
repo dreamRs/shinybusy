@@ -1,6 +1,19 @@
 
+# Do not use R's RNG here: UI functions must not change the user's random seed
+# (and set.seed() in the app must not produce duplicated ids).
 create_id <- function() {
-  paste(as.raw(sample.int(255, 12)), collapse = "")
+  basename(tempfile(pattern = ""))
+}
+
+# Options passed through `...` to Notiflix: all must be named, and an empty
+# list must be serialized as `{}` (not `[]`) by jsonlite.
+named_config <- function(...) {
+  config <- list(...)
+  if (length(config) > 0 && (is.null(names(config)) || any(names(config) == ""))) {
+    stop("all arguments in \"...\" must be named", call. = FALSE)
+  }
+  if (length(config) == 0) names(config) <- character(0)
+  config
 }
 
 dropNulls <- function(x) {

@@ -48,7 +48,7 @@ spin_kit <- function(spin = c("double-bounce", "circle", "bounce",
                               "fading-circle", "dots", "cube"),
                      color = "#112446", style = NULL) {
   spin <- match.arg(arg = spin)
-  alea <- paste(sample(letters, 12, T), collapse = "")
+  alea <- create_id()
   if (spin == "circle") {
     tagSpin <- tagList(
       tags$style(

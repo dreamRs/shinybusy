@@ -21,9 +21,7 @@ progress_js <- function(value = 0,
                         width = NULL, height = NULL,
                         elementId = NULL) {
 
-  if (value < 0 | value > 1) {
-    stop("progress: 'value' must be between [0, 1].")
-  }
+  check_progress_value(value)
 
   if (!is.null(set_text) && !inherits(set_text, "JS_EVAL")) {
     set_text <- htmlwidgets::JS(sprintf("function(state, bar) {return %s;}", set_text))
@@ -266,6 +264,7 @@ progress_semicircle <- function(value = 0,
 #'
 update_progress <- function(shiny_id, value, text = NULL,
                             session = shiny::getDefaultReactiveDomain()) {
+  check_progress_value(value)
   session$sendCustomMessage(
     type = "shinybusy-progress-js",
     message = dropNulls(list(
@@ -277,3 +276,10 @@ update_progress <- function(shiny_id, value, text = NULL,
 }
 
 
+
+
+check_progress_value <- function(value) {
+  if (!(is.numeric(value) && length(value) == 1L && !is.na(value) && value >= 0 && value <= 1)) {
+    stop("progress: 'value' must be a single number between 0 and 1.", call. = FALSE)
+  }
+}

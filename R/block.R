@@ -20,8 +20,9 @@ block <- function(id,
                   ...,
                   selector = NULL,
                   session = shiny::getDefaultReactiveDomain()) {
-  if (!(is.character(text) && length(text) == 1L)) stop("\"text\" must be a character of length 1\"")
+  check_text(text)
   type <- match.arg(type)
+  config <- named_config(...)
   insertUI(
     selector = "html",
     ui = tagList(html_dependency_block()),
@@ -37,7 +38,7 @@ block <- function(id,
       selector = selector,
       type = type,
       text = text,
-      config = list(...)
+      config = config
     )
   )
 }
@@ -84,7 +85,8 @@ block_output <- function(output,
                          ...,
                          minHeight = NULL) {
   type <- match.arg(type)
-  stopifnot("\"text\" must be a character of length 1\"" = is.character(text) && length(text) == 1L)
+  check_text(text)
+  config <- jsonlite::toJSON(named_config(...), auto_unbox = TRUE)
   if (inherits(output, "shiny.tag")) {
     output <- tagAppendAttributes(
       output,
@@ -92,7 +94,7 @@ block_output <- function(output,
       `data-shinybusy-block-type` = type,
       `data-shinybusy-block-text` = text,
       `data-shinybusy-block-timeout` = timeout,
-      `data-shinybusy-block-config` = jsonlite::toJSON(list(...)),
+      `data-shinybusy-block-config` = config,
       style = css(minHeight = validateCssUnit(minHeight))
     )
   } else if (inherits(output, "shiny.tag.list")) {
@@ -102,7 +104,7 @@ block_output <- function(output,
       `data-shinybusy-block-type` = type,
       `data-shinybusy-block-text` = text,
       `data-shinybusy-block-timeout` = timeout,
-      `data-shinybusy-block-config` = jsonlite::toJSON(list(...)),
+      `data-shinybusy-block-config` = config,
       style = css(minHeight = validateCssUnit(minHeight))
     )
   }
