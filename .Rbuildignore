@@ -21,3 +21,4 @@ revdep/
 ^webpack\.prod\.js$
 ^webpack\.common\.js$
 ^CRAN-SUBMISSION$
+^.*\.patch$

@@ -1,6 +1,6 @@
 Package: shinybusy
 Title: Busy Indicators and Notifications for 'Shiny' Applications
-Version: 0.3.3.9000
+Version: 0.3.3.9900
 Authors@R: c(
     person("Dan", "Halligan", role = "aut"),
     person("Fanny", "Meyer", role = "aut"),
@@ -12,11 +12,14 @@ Description: Add indicators (spinner, progress bar, gif) in your 'shiny'
   your users know something is happening (send notifications, reports, ...).
 License: GPL-3
 Encoding: UTF-8
+Depends:
+    R (>= 4.0.0)
 Imports: 
     htmltools,
     shiny,
     jsonlite,
-    htmlwidgets
+    htmlwidgets,
+    utils
 Roxygen: list(markdown = TRUE)
 URL: https://github.com/dreamRs/shinybusy, https://dreamrs.github.io/shinybusy/
 BugReports: https://github.com/dreamRs/shinybusy/issues
@@ -26,4 +29,5 @@ Suggests:
     knitr,
     rmarkdown
 VignetteBuilder: knitr
+Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.1
