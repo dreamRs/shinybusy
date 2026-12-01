@@ -1,6 +1,6 @@
 # Changelog
 
-## shinybusy (development version)
+## shinybusy 0.4.0
 
 - New functions
   [`show_loading()`](https://dreamrs.github.io/shinybusy/reference/loading-overlay.md),
@@ -8,7 +8,34 @@
   and
   [`remove_loading()`](https://dreamrs.github.io/shinybusy/reference/loading-overlay.md)
   to display a full-page loading indicator from the server, using the
-  Notiflix Loading module.
+  Notiflix Loading module, by
+  [@danhalligan](https://github.com/danhalligan).
+- [`add_busy_bar()`](https://dreamrs.github.io/shinybusy/reference/add_busy_bar.md)
+  and
+  [`use_busy_bar()`](https://dreamrs.github.io/shinybusy/reference/manual-progressbar.md):
+  argument `centered` was ignored.
+- [`block_output()`](https://dreamrs.github.io/shinybusy/reference/block_output.md):
+  options in `...` were serialized as arrays (so `FALSE` values were
+  truthy in JavaScript), and `timeout` was ignored.
+- [`block()`](https://dreamrs.github.io/shinybusy/reference/block.md) /
+  [`block_output()`](https://dreamrs.github.io/shinybusy/reference/block_output.md)
+  /
+  [`add_loading_state()`](https://dreamrs.github.io/shinybusy/reference/add_loading_state.md):
+  nested outputs no longer trigger blocking of their parent element.
+- `use_busy_gif(position = "full-page")`:
+  [`play_gif()`](https://dreamrs.github.io/shinybusy/reference/manual-gif.md)
+  and
+  [`stop_gif()`](https://dreamrs.github.io/shinybusy/reference/manual-gif.md)
+  now work.
+- [`config_notify()`](https://dreamrs.github.io/shinybusy/reference/config_notify.md):
+  `backOverlayColor` is no longer duplicated at the top level.
+- UI functions
+  ([`add_busy_spinner()`](https://dreamrs.github.io/shinybusy/reference/add_busy_spinner.md),
+  [`spin_kit()`](https://dreamrs.github.io/shinybusy/reference/spin_kit.md),
+  …) no longer modify the random seed.
+- `progress_*()` and
+  [`update_progress()`](https://dreamrs.github.io/shinybusy/reference/progress.md)
+  check that `value` is a single number between 0 and 1.
 
 ## shinybusy 0.3.3
 
