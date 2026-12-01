@@ -16,7 +16,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/dreamRs/shinybusy/blob/master/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/dreamRs/shinybusy/blob/v0.4.0/DESCRIPTION)
 
 Halligan D, Meyer F, Perrier V (2026). *shinybusy: Busy Indicators and
 Notifications for 'Shiny' Applications*. R package version 0.4.0,
