@@ -1,6 +1,7 @@
-# shinybusy 0.3.4
+# shinybusy 0.4.0
 
-* New functions `show_loading()`, `update_loading()` and `remove_loading()` to display a full-page loading indicator from the server, using the Notiflix Loading module.
+* New functions `show_loading()`, `update_loading()` and `remove_loading()` to display a full-page loading indicator from the server,
+using the Notiflix Loading module, by [@danhalligan](https://github.com/danhalligan).
 * `add_busy_bar()` and `use_busy_bar()`: argument `centered` was ignored.
 * `block_output()`: options in `...` were serialized as arrays (so `FALSE` values were truthy in JavaScript), and `timeout` was ignored.
 * `block()` / `block_output()` / `add_loading_state()`: nested outputs no longer trigger blocking of their parent element.

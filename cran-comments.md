@@ -1,6 +1,6 @@
 ## Test environments
-* local OS Windows 10 install, R 4.3.2
-* ubuntu 20.04, Windows 10, macOS (on GitHub Actions), R 4.3.3
+* local OS Windows 10 install, R 4.6.1
+* ubuntu 20.04, Windows 10, macOS (on GitHub Actions), R 4.6.2
 * win-builder (devel and release)
 
 ## R CMD check results

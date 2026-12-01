@@ -1,6 +1,6 @@
 Package: shinybusy
 Title: Busy Indicators and Notifications for 'Shiny' Applications
-Version: 0.3.3.9900
+Version: 0.4.0
 Authors@R: c(
     person("Dan", "Halligan", role = "aut"),
     person("Fanny", "Meyer", role = "aut"),
