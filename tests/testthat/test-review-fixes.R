@@ -65,3 +65,23 @@ test_that("manual full-page gif overlay starts hidden", {
     "shinybusy-overlay shinybusy-ready", fixed = TRUE
   )
 })
+
+test_that("loading and block dependencies preserve relative positioning on blocked outputs", {
+  loading_dep <- html_dependency_loading()
+  block_dep <- html_dependency_block()
+
+  expect_match(loading_dep$head, ":where(.shinybusy-relative) {position: relative;}", fixed = TRUE)
+  expect_match(block_dep$head, ":where(.shinybusy-relative) {position: relative;}", fixed = TRUE)
+  expect_match(block_dep$head, ".shinybusy-block.recalculating", fixed = TRUE)
+
+  loading_deps <- htmltools::renderDependencies(htmltools::findDependencies(add_loading_state("#map")))
+  expect_match(loading_deps, ":where(.shinybusy-relative) {position: relative;}", fixed = TRUE)
+
+  block_deps <- htmltools::renderDependencies(htmltools::findDependencies(block_output(shiny::div(id = "map"))))
+  expect_match(block_deps, ":where(.shinybusy-relative) {position: relative;}", fixed = TRUE)
+
+  loading_js <- paste(readLines(system.file("packer", "loading.js", package = "shinybusy"), warn = FALSE), collapse = "\n")
+  block_js <- paste(readLines(system.file("packer", "block.js", package = "shinybusy"), warn = FALSE), collapse = "\n")
+  expect_match(loading_js, "shinybusy-relative", fixed = TRUE)
+  expect_match(block_js, "shinybusy-relative", fixed = TRUE)
+})

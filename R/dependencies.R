@@ -103,6 +103,8 @@ html_dependency_startup <- function() {
   )
 }
 
+relative_position_css <- ":where(.shinybusy-relative) {position: relative;}"
+
 #' @export
 #' @rdname html-dependencies
 html_dependency_loading <- function() {
@@ -111,7 +113,8 @@ html_dependency_loading <- function() {
     version = packageVersion("shinybusy"),
     src = list(file = "packer"),
     package = "shinybusy",
-    script = "loading.js"
+    script = "loading.js",
+    head = paste0("<style>", relative_position_css, "</style>")
   )
 }
 
@@ -160,7 +163,11 @@ html_dependency_block <- function() {
     src = list(file = "packer"),
     package = "shinybusy",
     script = "block.js",
-    head = "<style>.nx-block-temporary-position {opacity: 1!important;}</style>"
+    head = paste0(
+      "<style>.nx-block-temporary-position, .shinybusy-block.recalculating {opacity: 1!important;}",
+      relative_position_css,
+      "</style>"
+    )
   )
 }
 

@@ -1,6 +1,7 @@
 import $ from "jquery";
 import "shiny";
 import { Block } from "notiflix/build/notiflix-block-aio";
+import { blockWithRelativePosition } from "../utils/block-position";
 
 if (window.NodeList && !NodeList.prototype.forEach) {
   NodeList.prototype.forEach = function(callback, thisArg) {
@@ -24,8 +25,16 @@ $(function() {
       function(event) {
         var el = event.currentTarget;
         if (event.target !== el) return;
-        Block[config.spinner]([el], config.text);
-        el.classList.add("shinybusy-block");
+        var targets = blockWithRelativePosition(
+          [el],
+          function() {
+            Block[config.spinner]([el], config.text);
+          },
+          config.options && config.options.querySelectorLimit
+        );
+        if (targets.length > 0) {
+          el.classList.add("shinybusy-block");
+        }
       }
     );
     $(document).on("shiny:value shiny:visualchange", config.selector, function(event) {
